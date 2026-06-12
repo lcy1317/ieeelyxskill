@@ -1,0 +1,4 @@
+interface:
+  display_name: "IEEE LyX Review Skill"
+  short_description: "Review and revise LyX papers with visible annotated changes."
+  default_prompt: "Use ieeelyxskill to revise my LyX paper from review comments, mark edits with urgency colors, add LyX comments explaining each change, and invoke ieeebibskill for bibliography polishing when needed."
