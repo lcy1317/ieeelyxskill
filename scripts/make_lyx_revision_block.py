@@ -12,9 +12,9 @@ VALID_COLORS = {"red", "orange", "blue", "green"}
 def block(text: str, reason: str, color: str) -> str:
     if color not in VALID_COLORS:
         raise ValueError(f"Unsupported color {color!r}; use one of {sorted(VALID_COLORS)}")
-    return f"""\\change_color {color}
+    return f"""\\color {color}
 {text}
-\\change_color inherit
+\\color inherit
 \\begin_inset Note Note
 status collapsed
 

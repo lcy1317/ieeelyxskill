@@ -32,12 +32,14 @@ Prefer coloring only the revised phrase, sentence, or compact paragraph. Do not 
 
 LyX source is structured text. Preserve all `\begin_layout`, `\end_layout`, `\begin_inset`, and `\end_inset` pairs.
 
-For colored revised text, use LyX color changes around the edited text:
+For colored revised text, use LyX text color commands around the edited text.
+Use `\color ...`, not `\change_color ...`; `\change_color` is not the normal
+LyX source command for visible text color in manuscripts.
 
 ```lyx
-\change_color blue
+\color blue
 revised sentence here.
-\change_color inherit
+\color inherit
 ```
 
 For the explanatory note immediately after the revision, insert:
@@ -88,6 +90,39 @@ When replacing text:
 - Do not move `CommandInset citation`, `CommandInset ref`, or formulas unless needed.
 - Prefer revising the prose around insets instead of flattening LyX markup.
 - Do not delete user notes unless explicitly asked.
+
+Inset spacing rule:
+
+When text must be separated from a following ref/citation/formula inset, follow
+the manuscript's normal LyX text-space pattern. In source, this is typically a
+plain line containing one normal space between the text and the inset, not an
+explicit `\begin_inset space ~` block.
+
+```lyx
+Fig.
+[one ASCII space line]
+
+\begin_inset CommandInset ref
+...
+\end_inset
+```
+
+In actual `.lyx` source, replace `[one ASCII space line]` with exactly one
+ordinary ASCII space on that line.
+
+Use the same pattern for text-to-formula cases such as `reward R_{\mathrm{blk}}`,
+`where H_{\mathrm{in}}`, and `implies 0<u_{\mathrm{out}}<u_{\mathrm{in}}`.
+Do not use `\begin_inset space ~` for ordinary prose spacing; it represents a
+special space and can make revisions visually suspicious in LyX.
+
+Notation-disambiguation rule:
+
+When introducing a derived, perceived, normalized, or effective variable, state
+which baseline quantity it is normalized against and which symbol remains a
+physical/background quantity. For example, if `H_{\mathrm{net}}` denotes
+background network hash rate, do not describe it as a perceived hash rate; use a
+separate symbol such as `\hat{H}` for the DAA-perceived equivalent hash rate and
+explicitly connect it to the normalized state.
 
 For large rewrites, replace one paragraph at a time and add one explanatory note after the paragraph.
 

@@ -5,9 +5,9 @@
 Use:
 
 ```lyx
-\change_color blue
+\color blue
 text
-\change_color inherit
+\color inherit
 ```
 
 Recommended mapping:
@@ -16,6 +16,35 @@ Recommended mapping:
 - `orange`: expression, organization, figure/table explanation, terminology.
 - `blue`: grammar/style/fluency.
 - `green`: bibliography/reference edits.
+
+## Spaces Around Insets
+
+When revised prose puts a word directly before a reference, citation, or formula
+inset, use the manuscript's normal LyX text-space pattern. Do not insert an
+explicit `\begin_inset space ~` block for ordinary prose spacing.
+
+```lyx
+Fig.
+[one ASCII space line]
+
+\begin_inset CommandInset ref
+...
+\end_inset
+```
+
+In actual `.lyx` source, replace `[one ASCII space line]` with exactly one
+ordinary ASCII space on that line.
+
+Apply the same rule to text-to-formula cases such as `threshold H_{\mathrm{in}}`
+or `reward R_{\mathrm{blk}}`.
+
+## Notation Disambiguation
+
+When a revised paragraph connects normalized states with physical quantities,
+explicitly state symbol roles. In particular, distinguish background quantities
+such as `H_{\mathrm{net}}` from perceived or effective quantities such as
+`\hat{H}`. Avoid wording that makes a background hash rate sound like a
+DAA-perceived hash rate.
 
 ## Notes
 
